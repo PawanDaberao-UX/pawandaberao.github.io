@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking UX Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a1628;
+            --slate: #1e293b;
+            --steel: #475569;
+            --silver: #cbd5e1;
+            --pearl: #f1f5f9;
+            --accent: #d4af37;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: var(--pearl);
+            color: var(--slate);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.2;
+            margin-bottom: var(--spacing-md);
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 400;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(241, 245, 249, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(10, 22, 40, 0.08);
+            z-index: 1000;
+            padding: var(--spacing-sm) var(--spacing-md);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--navy);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--steel);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--navy);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: linear-gradient(135deg, var(--pearl) 0%, #e2e8f0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-50px, 50px) rotate(5deg); }
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: var(--steel);
+            font-weight: 400;
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero h1 {
+            color: var(--navy);
+            margin-bottom: var(--spacing-md);
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .hero-description {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--steel);
+            max-width: 700px;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .accent-line {
+            height: 2px;
+            width: 80px;
+            background: var(--accent);
+            margin: var(--spacing-md) 0;
+            animation: expandWidth 1s ease-out 0.8s both;
+        }
+
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 80px; }
+        }
+
+        /* Section Styles */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) var(--spacing-md);
+        }
+
+        .section-title {
+            color: var(--navy);
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        /* Case Study Cards */
+        .case-studies {
+            display: grid;
+            gap: var(--spacing-lg);
+        }
+
+        .case-study {
+            background: white;
+            border: 1px solid rgba(10, 22, 40, 0.08);
+            padding: var(--spacing-lg);
+            transition: all 0.4s ease;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInCard 0.6s ease-out forwards;
+        }
+
+        .case-study:nth-child(1) { animation-delay: 0.1s; }
+        .case-study:nth-child(2) { animation-delay: 0.2s; }
+        .case-study:nth-child(3) { animation-delay: 0.3s; }
+        .case-study:nth-child(4) { animation-delay: 0.4s; }
+        .case-study:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInCard {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .case-study::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.4s ease;
+        }
+
+        .case-study:hover::before {
+            height: 100%;
+        }
+
+        .case-study:hover {
+            transform: translateX(8px);
+            box-shadow: -8px 8px 0 rgba(212, 175, 55, 0.1);
+        }
+
+        .case-header {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .case-title {
+            color: var(--navy);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .case-meta {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .meta-item {
+            font-size: 0.85rem;
+            color: var(--steel);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .meta-item::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .case-link {
+            display: inline-block;
+            color: var(--steel);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: var(--spacing-xs) 0;
+            border-bottom: 1px solid var(--silver);
+            transition: all 0.3s ease;
+        }
+
+        .case-link:hover {
+            color: var(--navy);
+            border-bottom-color: var(--accent);
+        }
+
+        .case-section {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .case-section h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--navy);
+            margin-bottom: var(--spacing-xs);
+            font-family: 'Work Sans', sans-serif;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .case-section p {
+            color: var(--steel);
+            line-height: 1.8;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+            margin-top: var(--spacing-sm);
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            color: var(--steel);
+            background: var(--pearl);
+            padding: 0.3rem 0.8rem;
+            border: 1px solid rgba(10, 22, 40, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            border-top: 1px solid rgba(10, 22, 40, 0.08);
+            border-bottom: 1px solid rgba(10, 22, 40, 0.08);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-intro {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .about-name {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--navy);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .about-role {
+            font-size: 1.1rem;
+            color: var(--steel);
+            font-weight: 400;
+            letter-spacing: 0.05em;
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            color: var(--slate);
+            line-height: 2;
+            font-style: italic;
+            padding: var(--spacing-md);
+            border-left: 3px solid var(--accent);
+            margin-bottom: var(--spacing-lg);
+            background: var(--pearl);
+        }
+
+        .subsection-title {
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: var(--spacing-md);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        /* Expertise Grid */
+        .expertise-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-sm);
+        }
+
+        .expertise-item {
+            padding: var(--spacing-sm);
+            background: var(--pearl);
+            border-left: 2px solid var(--accent);
+            color: var(--slate);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .expertise-item:hover {
+            background: white;
+            border-left-width: 4px;
+            transform: translateX(4px);
+        }
+
+        /* Experience Timeline */
+        .experience-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .experience-timeline {
+            border-left: 2px solid var(--silver);
+            padding-left: var(--spacing-md);
+            margin-left: var(--spacing-md);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid var(--pearl);
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: calc(-1 * var(--spacing-md) - 6px);
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .timeline-year {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            color: var(--navy);
+            margin-bottom: 0.25rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .timeline-company {
+            color: var(--steel);
+            font-size: 1rem;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+        }
+
+        .timeline-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-list li {
+            color: var(--slate);
+            padding-left: 1.5rem;
+            margin-bottom: var(--spacing-xs);
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .timeline-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Credentials Section */
+        .credentials-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .credential-card {
+            background: var(--pearl);
+            padding: var(--spacing-md);
+            border-top: 3px solid var(--accent);
+        }
+
+        .credential-text {
+            color: var(--navy);
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .credential-subtext {
+            color: var(--steel);
+            font-size: 0.9rem;
+        }
+
+        .credential-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .credential-list li {
+            color: var(--slate);
+            margin-bottom: var(--spacing-sm);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid rgba(10, 22, 40, 0.08);
+        }
+
+        .credential-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .cert-detail {
+            color: var(--steel);
+            font-size: 0.85rem;
+            display: block;
+            margin-top: 0.25rem;
+        }
+
+        .tools-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+        }
+
+        .tool-tag {
+            background: white;
+            color: var(--slate);
+            padding: 0.4rem 0.8rem;
+            font-size: 0.85rem;
+            border: 1px solid var(--silver);
+            transition: all 0.3s ease;
+        }
+
+        .tool-tag:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Highlights Section */
+        .highlights-section {
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--silver);
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            text-align: center;
+        }
+
+        .highlight-item {
+            padding: var(--spacing-md);
+            background: var(--pearl);
+            transition: all 0.3s ease;
+        }
+
+        .highlight-item:hover {
+            background: var(--navy);
+        }
+
+        .highlight-item:hover .highlight-number {
+            color: var(--accent);
+        }
+
+        .highlight-item:hover .highlight-label {
+            color: var(--pearl);
+        }
+
+        .highlight-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--navy);
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: var(--spacing-xs);
+            transition: color 0.3s ease;
+        }
+
+        .highlight-label {
+            font-size: 0.85rem;
+            color: var(--steel);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: color 0.3s ease;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--silver);
+            padding: var(--spacing-lg) var(--spacing-md);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: var(--spacing-lg) var(--spacing-sm);
+            }
+
+            section {
+                padding: var(--spacing-lg) var(--spacing-sm);
+            }
+
+            .case-study {
+                padding: var(--spacing-md);
+            }
+
+            .case-meta {
+                flex-direction: column;
+                gap: var(--spacing-xs);
+            }
+
+            .expertise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .credentials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highlights-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .experience-timeline {
+                margin-left: 0;
+                padding-left: var(--spacing-sm);
+            }
+
+            .timeline-item::before {
+                left: calc(-1 * var(--spacing-sm) - 6px);
+            }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">Pawan Daberao</a>
+            <ul class="nav-links">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">UX Designer</p>
+            <h1>Creating Clarity in<br>Banking & Investment<br>Platforms</h1>
+            <div class="accent-line"></div>
+            <p class="hero-description">
+                Designing user-centered experiences for financial services, with focus on research platforms, investment products, and trading systems.
+            </p>
+        </div>
+    </section>
+
+    <section id="work">
+        <h2 class="section-title">Selected Work</h2>
+        
+        <div class="case-studies">
+            <!-- Case Study 1 -->
+            <article class="case-study">
+                <div class="case-header">
+                    <h3 class="case-title">Research Center Platform</h3>
+                    <div class="case-meta">
+                        <span class="meta-item">Sharekhan</span>
+                        <span class="meta-item">Web Platform</span>
+                        <span class="meta-item">Investor-facing</span>
+                    </div>
+                    <a href="http://research.sharekhan.com/" target="_blank" class="case-link">View Live Platform →</a>
+                </div>
+
+                <div class="case-section">
+                    <h4>Challenge</h4>
+                    <p>Retail investors faced difficulty locating actionable research insights efficiently due to information overload, inconsistent content hierarchy, and limited visual prioritization across Sharekhan's critical research platform.</p>
+                </div>
+
+                <div class="case-section">
+                    <h4>Approach</h4>
+                    <p>Reorganized content hierarchy to surface most relevant insights first, introduced clear visual grouping to reduce cognitive load, and designed layouts supporting scan-ability while preserving analytical depth for research-driven decision-making.</p>
+                </div>
+
+                <div class="case-section">
+                    <h4>Outcome</h4>
+                    <p>Improved content discoverability, enhanced readability of complex research information, and better overall usability enabling faster, more confident investment decisions.</p>
+                </div>
+
+                <div class="tag-list">
+                    <span class="tag">Information Architecture</span>
+                    <span class="tag">Visual Hierarchy</span>
+                    <span class="tag">Content Strategy</span>
+                    <span class="tag">Financial Research</span>
+                </div>
+            </article>
+
+            <!-- Case Study 2 -->
+            <article class="case-study">
+                <div class="case-header">
+                    <h3 class="case-title">Life Insurance Digital Module</h3>
+                    <div class="case-meta">
+                        <span class="meta-item">Sharekhan</span>
+                        <span class="meta-item">Web Platform</span>
+                        <span class="meta-item">Consumer-facing</span>
+                    </div>
+                    <a href="https://www.sharekhan.com/life-insurance" target="_blank" class="case-link">View Live Platform →</a>
+                </div>
+
+                <div class="case-section">
+                    <h4>Challenge</h4>
+                    <p>Insurance products' inherent complexity caused users to struggle understanding benefits, eligibility, and next steps, leading to significant drop-offs during the product discovery and comparison journey.</p>
+                </div>
+
+                <div class="case-section">
+                    <h4>Approach</h4>
+                    <p>Simplified information presentation using progressive disclosure techniques, designed clear comparison layouts to aid decision-making, and maintained regulatory compliance while reducing friction throughout user journeys.</p>
+                </div>
+
+                <div class="case-section">
+                    <h4>Outcome</h4>
+                    <p>Improved clarity of insurance offerings, smoother navigation through product options, and better alignment between business goals and user understanding of complex insurance products.</p>
+                </div>
+
+                <div class="tag-list">
+                    <span class="tag">Progressive Disclosure</span>
+                    <span class="tag">Compliance Design</span>
+                    <span class="tag">Product Comparison</span>
+                    <span class="tag">User Journey Mapping</span>
+                </div>
+            </article>
+
+            <!-- Case Study 3 -->
+            <article class="case-study">
+                <div class="case-header">
+                    <h3 class="case-title">Corporate Deposit Investment Module</h3>
+                    <div class="case-meta">
+                        <span class="meta-item">Sharekhan</span>
+                        <span class="meta-item">Web Platform</span>
+                        <span class="meta-item">Investment Products</span>
+                    </div>
+                    <a href="https://www.sharekhan.com/corporate-deposit" target="_blank" class="case-link">View Live Platform →</a>
+                </div>
+
+                <div class="case-section">
+                    <h4>Challenge</h4>
+                    <p>Users required clear understanding of returns, tenure, risk, and issuer credibility before committing to corporate deposit investments—demanding high trust, financial clarity, and regulatory transparency.</p>
+                </div>
+
+                <div class="case-section">
+                    <h4>Approach</h4>
+                    <p>Highlighted key decision-making factors prominently, structured content to support comprehensive comparison and evaluation, and ensured regulatory disclosures were accessible without overwhelming conservative investors.</p>
+                </div>
+
+                <div class="case-section">
+                    <h4>Outcome</h4>
+                    <p>Improved clarity of investment options, enhanced confidence in decision-making processes, and better overall user experience for fixed-income product evaluation and selection.</p>
+                </div>
+
+                <div class="tag-list">
+                    <span class="tag">Trust Design</span>
+                    <span class="tag">Financial Transparency</span>
+                    <span class="tag">Investment UX</span>
+                    <span class="tag">Regulatory Compliance</span>
+                </div>
+            </article>
+
+            <!-- Case Study 4 -->
+            <article class="case-study">
+                <div class="case-header">
+                    <h3 class="case-title">Pattern Finder – Technical Analysis Module</h3>
+                    <div class="case-meta">
+                        <span class="meta-item">Sharekhan</span>
+                        <span class="meta-item">Web Platform</span>
+                        <span class="meta-item">Trading Tools</span>
+                    </div>
+                    <a href="https://www.sharekhan.com/pattern-finder" target="_blank" class="case-link">View Live Platform →</a>
+                </div>
+
+                <div class="case-section">
+                    <h4>Challenge</h4>
+                    <p>Present complex technical analysis data in a way that remains usable and actionable for both experienced and semi-experienced traders, requiring speed, precision, and minimal visual clutter.</p>
+                </div>
+
+                <div class="case-section">
+                    <h4>Approach</h4>
+                    <p>Structured layouts to prioritize key trading insights, used visual hierarchy to separate primary and secondary information, and ensured fast readability under time-sensitive trading conditions.</p>
+                </div>
+
+                <div class="case-section">
+                    <h4>Outcome</h4>
+                    <p>Enhanced usability of advanced technical analysis tools, faster pattern identification for active traders, and improved overall trader experience during critical decision moments.</p>
+                </div>
+
+                <div class="tag-list">
+                    <span class="tag">Data Visualization</span>
+                    <span class="tag">Trading UX</span>
+                    <span class="tag">Technical Analysis</span>
+                    <span class="tag">Visual Hierarchy</span>
+                </div>
+            </article>
+
+            <!-- Case Study 5 -->
+            <article class="case-study">
+                <div class="case-header">
+                    <h3 class="case-title">Trading API – Static IP Dashboard</h3>
+                    <div class="case-meta">
+                        <span class="meta-item">Sharekhan</span>
+                        <span class="meta-item">Web Dashboard</span>
+                        <span class="meta-item">Developer Tools</span>
+                    </div>
+                    <a href="https://www.sharekhan.com/trading-api/dashboard" target="_blank" class="case-link">View Live Platform →</a>
+                </div>
+
+                <div class="case-section">
+                    <h4>Challenge</h4>
+                    <p>Advanced traders and API users required a clear, secure interface to manage static IP configurations with minimal errors and strong guidance to avoid misconfiguration in security-sensitive workflows.</p>
+                </div>
+
+                <div class="case-section">
+                    <h4>Approach</h4>
+                    <p>Designed step-by-step flows to reduce configuration errors, used clear instructional microcopy and visual cues, and ensured alignment with internal security and compliance requirements.</p>
+                </div>
+
+                <div class="case-section">
+                    <h4>Outcome</h4>
+                    <p>Reduced ambiguity in IP configuration processes, improved user confidence in managing API access, and delivered a cleaner, more intuitive technical interface for power users.</p>
+                </div>
+
+                <div class="tag-list">
+                    <span class="tag">Developer UX</span>
+                    <span class="tag">Security Design</span>
+                    <span class="tag">Error Prevention</span>
+                    <span class="tag">API Integration</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-content">
+            <h2 class="section-title">About</h2>
+            
+            <div class="about-intro">
+                <h3 class="about-name">Pawan Daberao</h3>
+                <p class="about-role">User Experience (UX) | Banking & Investment Platforms</p>
+                <div class="accent-line" style="margin: var(--spacing-md) auto;"></div>
+            </div>
+
+            <blockquote class="about-text">
+                User Experience professional with 9 years of experience in banking, capital markets, and financial services, including end-to-end UX delivery across research, investment, insurance, and trading platforms. Proven experience partnering with product owners, technology teams, and multi-team delivery environments to convert business requirements into compliant UI/UX journeys.
+            </blockquote>
+
+            <div class="expertise-section">
+                <h3 class="subsection-title">Core Expertise</h3>
+                <div class="expertise-grid">
+                    <div class="expertise-item">UX CoE Support & UX Governance</div>
+                    <div class="expertise-item">Banking & Financial Services UX</div>
+                    <div class="expertise-item">User Research & Feedback Analysis</div>
+                    <div class="expertise-item">Business Requirement to UX Journey Conversion</div>
+                    <div class="expertise-item">Wireframes, Mock-ups & Prototypes</div>
+                    <div class="expertise-item">UX QA & Design Audits</div>
+                    <div class="expertise-item">Design Standardization & Reusability</div>
+                    <div class="expertise-item">Agile / Sprint-based UX Delivery</div>
+                    <div class="expertise-item">Cross-team & Partner Collaboration</div>
+                </div>
+            </div>
+
+            <div class="experience-section">
+                <h3 class="subsection-title">Professional Experience</h3>
+                
+                <div class="experience-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2022 – Present</div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">Analyst – UI/UX</h4>
+                            <p class="timeline-company">Mirae Asset Sharekhan</p>
+                            <ul class="timeline-list">
+                                <li>Partner with product owners and technology teams to translate business and regulatory requirements into UI/UX journeys</li>
+                                <li>Support UX governance by conducting UX reviews, usability checks, and post-release design audits</li>
+                                <li>Analyze user feedback from multiple channels to identify UX issues and recommend enhancements</li>
+                                <li>Ensure adherence to approved UI/UX guidelines, consistency, and reusability across platforms</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">2019 – 2022</div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">Senior Programmer – UI/UX</h4>
+                            <p class="timeline-company">Mirae Asset Sharekhan</p>
+                            <ul class="timeline-list">
+                                <li>Co-created wireframes, mock-ups, and interactive prototypes for banking and investment modules</li>
+                                <li>Tracked design milestones within Agile sprints and supported sprint outcomes</li>
+                                <li>Performed design QA during development to ensure usability and consistency</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-year">2017 – 2019</div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">Programmer – UI</h4>
+                            <p class="timeline-company">Mirae Asset Sharekhan</p>
+                            <ul class="timeline-list">
+                                <li>Developed UI components using HTML, CSS, and JavaScript, enabling close collaboration with engineering teams</li>
+                                <li>Supported UI implementation reviews and design handoffs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="credentials-section">
+                <div class="credentials-grid">
+                    <div class="credential-card">
+                        <h3 class="subsection-title">Education</h3>
+                        <p class="credential-text">Master of Computer Applications (MCA)</p>
+                        <p class="credential-subtext">Government Recognized University</p>
+                    </div>
+
+                    <div class="credential-card">
+                        <h3 class="subsection-title">Certifications</h3>
+                        <ul class="credential-list">
+                            <li>Google UX Design Certifications<br><span class="cert-detail">(Foundations, Wireframing, UI)</span></li>
+                            <li>Professional Scrum Master – I (PSM I)</li>
+                        </ul>
+                    </div>
+
+                    <div class="credential-card">
+                        <h3 class="subsection-title">Tools & Skills</h3>
+                        <div class="tools-tags">
+                            <span class="tool-tag">Figma</span>
+                            <span class="tool-tag">Adobe XD</span>
+                            <span class="tool-tag">HTML</span>
+                            <span class="tool-tag">CSS</span>
+                            <span class="tool-tag">JavaScript</span>
+                            <span class="tool-tag">Agile</span>
+                            <span class="tool-tag">Scrum</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlights-section">
+                <h3 class="subsection-title">Professional Highlights</h3>
+                <div class="highlights-grid">
+                    <div class="highlight-item">
+                        <div class="highlight-number">9</div>
+                        <div class="highlight-label">Years Experience</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-number">3+</div>
+                        <div class="highlight-label">Years UX Focus</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-number">5</div>
+                        <div class="highlight-label">Major Projects</div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-number">100%</div>
+                        <div class="highlight-label">Banking Domain</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">Pawan Daberao - Banking & Financial UX Portfolio</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll reveal
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
